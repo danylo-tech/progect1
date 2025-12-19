@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="uk">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вебдизайн для 8 класу - Інтерактивний посібник</title>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      color: #1e293b;
+      line-height: 1.7;
+      width: 100%;
+      min-height: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+      padding: 20px 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .nav-title {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: white;
+      color: #0891b2;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+      color: white;
+      padding: 60px 40px;
+      border-radius: 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(8, 145, 178, 0.3);
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: bold;
+      margin: 0 0 20px 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-subtitle {
+      font-size: 22px;
+      margin: 0 0 30px 0;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    /* Content Sections */
+    .section {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 36px;
+      color: #0891b2;
+      margin: 0 0 25px 0;
+      font-weight: bold;
+      border-left: 6px solid #06b6d4;
+      padding-left: 20px;
+    }
+
+    .section-subtitle {
+      font-size: 26px;
+      color: #0e7490;
+      margin: 35px 0 20px 0;
+      font-weight: 600;
+    }
+
+    /* Module Cards */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .module-card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      border: 3px solid #e0f2fe;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .module-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(8, 145, 178, 0.2);
+      border-color: #06b6d4;
+    }
+
+    .module-number {
+      font-size: 48px;
+      font-weight: bold;
+      color: #06b6d4;
+      margin-bottom: 15px;
+    }
+
+    .module-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #0891b2;
+      margin: 0 0 15px 0;
+    }
+
+    .module-description {
+      font-size: 15px;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .module-topics {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+
+    .module-topics li {
+      padding: 8px 0;
+      color: #475569;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .module-topics li:before {
+      content: "✓";
+      color: #10b981;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    /* Info Blocks */
+    .info-block {
+      background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+      padding: 25px;
+      border-radius: 16px;
+      margin: 25px 0;
+      border-left: 5px solid #06b6d4;
+    }
+
+    .info-block-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #0891b2;
+      margin: 0 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-block-icon {
+      font-size: 26px;
+    }
+
+    /* Conversation Blocks */
+    .conversation-block {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      padding: 25px;
+      border-radius: 16px;
+      margin: 25px 0;
+      border-left: 5px solid #f59e0b;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .conversation-icon {
+      font-size: 28px;
+      margin-right: 10px;
+    }
+
+    /* Code Editor */
+    .try-block {
+      background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+      padding: 30px;
+      border-radius: 16px;
+      margin: 30px 0;
+      border: 3px solid #a78bfa;
+    }
+
+    .try-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #6d28d9;
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .code-editor {
+      width: 100%;
+      min-height: 300px;
+      padding: 20px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      resize: vertical;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .preview-panel {
+      width: 100%;
+      min-height: 300px;
+      padding: 20px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: white;
+      margin-top: 20px;
+    }
+
+    .run-button {
+      background: #7c3aed;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .run-button:hover {
+      background: #6d28d9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+
+    /* Task Blocks */
+    .task-block {
+      background: #ede9fe;
+      padding: 30px;
+      border-radius: 16px;
+      margin: 30px 0;
+      border: 2px solid #a78bfa;
+    }
+
+    .task-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #7c3aed;
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .task-steps {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+
+    .task-steps li {
+      padding: 15px 18px;
+      margin: 12px 0;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .step-number {
+      background: #7c3aed;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      padding: 15px;
+      margin: 10px 0;
+      background: white;
+      border-radius: 10px;
+      border: 2px solid #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 16px;
+    }
+
+    .checklist li:hover {
+      border-color: #06b6d4;
+      background: #f0f9ff;
+    }
+
+    .checkbox {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #0891b2;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .checkbox.checked {
+      background: #0891b2;
+      color: white;
+    }
+
+    /* Success/Error Blocks */
+    .success-block {
+      background: #d1fae5;
+      border-left: 5px solid #10b981;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+
+    .success-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #059669;
+      margin: 0 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scaffold-block {
+      background: #fef3c7;
+      border-left: 5px solid #f59e0b;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+
+    .scaffold-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #d97706;
+      margin: 0 0 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      border: 2px solid #e0f2fe;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(8, 145, 178, 0.15);
+      border-color: #06b6d4;
+    }
+
+    .card-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #0891b2;
+      margin: 0 0 12px 0;
+      text-align: center;
+    }
+
+    .card-description {
+      font-size: 15px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    /* Code Blocks */
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 25px 0;
+      overflow-x: auto;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 15px;
+      line-height: 1.7;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .code-label {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: #f59e0b;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .code-tag { color: #f472b6; }
+    .code-attr { color: #60a5fa; }
+    .code-value { color: #34d399; }
+    .code-text { color: #e2e8f0; }
+    .code-comment { color: #94a3b8; font-style: italic; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-subtitle {
+        font-size: 18px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .nav-container {
+        flex-direction: column;
+      }
+
+      .nav-buttons {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper"><!-- Navigation -->
+   <nav class="nav-bar">
+    <div class="nav-container">
+     <h1 class="nav-title">📚 Вебдизайн - Інтерактивний посібник для 8 класу</h1>
+     <div class="nav-buttons"><button class="nav-btn active" onclick="showSection('intro')">Вступ</button> <button class="nav-btn" onclick="showSection('module1')">Модуль 1</button> <button class="nav-btn" onclick="showSection('module2')">Модуль 2</button> <button class="nav-btn" onclick="showSection('module3')">Модуль 3</button> <button class="nav-btn" onclick="showSection('module4')">Модуль 4</button> <button class="nav-btn" onclick="showSection('module5')">Модуль 5</button> <button class="nav-btn" onclick="showSection('editor')">Редактор</button> <button class="nav-btn" onclick="showSection('test')">Тест</button>
+     </div>
+    </div>
+   </nav>
+   <div class="main-container"><!-- Intro Section -->
+    <section id="intro" class="section active">
+     <div class="hero-section">
+      <h2 class="hero-title">🌐 Вітаємо у світі вебдизайну!</h2>
+      <p class="hero-subtitle">Цей посібник допоможе тобі крок за кроком опанувати навички створення вебсторінок — від основ HTML до публікації власного сайту в інтернеті!</p>
+     </div>
+     <div class="conversation-block"><span class="conversation-icon">💬</span> <strong>Чому вебдизайн?</strong><br>
+       Кожен сайт, який ти відвідуєш — Instagram, YouTube, Wikipedia — створений людьми, які вивчили ті самі речі, що ти зараз почнеш вивчати. Це твій шанс стати творцем цифров���го світу! 🚀
+     </div>
+     <h3 class="section-subtitle">📚 Структура посібника</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">🎯</span> П'ять модулів для послідовного навчання
+      </div>
+      <p>Посібник побудований за принципом <strong>скафолдінгу</strong> (scaffolding) — це означає, що ти отримуєш підтримку на кожному етапі навчання. Підказки, шаблони, покрокові інструкції допоможуть тобі впоратися з будь-яким завданням!</p>
+     </div>
+     <div class="module-grid">
+      <div class="module-card" onclick="showSection('module1')">
+       <div class="module-number">
+        1️⃣
+       </div>
+       <div class="module-title">
+        Ос��ови HTML
+       </div>
+       <p class="module-description">Знайомство зі структурою вебсторінки та основними тегами</p>
+       <ul class="module-topics">
+        <li>Структура HTML-документа</li>
+        <li>Заголовки, абзаци, списки</li>
+        <li>Зображення та посилання</li>
+        <li>Створення особистої сторінки</li>
+       </ul>
+      </div>
+      <div class="module-card" onclick="showSection('module2')">
+       <div class="module-number">
+        2️⃣
+       </div>
+       <div class="module-title">
+        Основи CSS
+       </div>
+       <p class="module-description">Стилізація вебсторінок: кольори, шрифти, відступи</p>
+       <ul class="module-topics">
+        <li>Підключення стилів</li>
+        <li>Кольори та шрифти</li>
+        <li>Відступи та ��ежі</li>
+        <li>Баз��ві макети</li>
+       </ul>
+      </div>
+      <div class="module-card" onclick="showSection('module3')">
+       <div class="module-number">
+        3️⃣
+       </div>
+       <div class="module-title">
+        Макетування
+       </div>
+       <p class="module-description">Створення структурованих та адаптивних макетів</p>
+       <ul class="module-topics">
+        <li>Розмітка блоків</li>
+        <li>Flexbox та Grid</li>
+        <li>Адаптивний дизайн</li>
+        <li>Навігаційні панелі</li>
+       </ul>
+      </div>
+      <div class="module-card" onclick="showSection('module4')">
+       <div class="module-number">
+        4️⃣
+       </div>
+       <div class="module-title">
+        Дизайн та UX
+       </div>
+       <p class="module-description">Основи ефективного дизайну та взаємодії з кор��стувачем</p>
+       <ul class="module-topics">
+        <li>Кольорова гармонія</li>
+        <li>Типографіка та читабельність</li>
+        <li>Навігація та зручність</li>
+        <li>Прості анімації</li>
+       </ul>
+      </div>
+      <div class="module-card" onclick="showSection('module5')">
+       <div class="module-number">
+        5️⃣
+       </div>
+       <div class="module-title">
+        Публікація проєкту
+       </div>
+       <p class="module-description">Розміщення сайту в інтернеті через GitHub Pages</p>
+       <ul class="module-topics">
+        <li>Створення репозиторію</li>
+        <li>Завантаження файлів</li>
+        <li>Налаштування GitHub Pages</li>
+        <li>Публікація мініпроєкту</li>
+       </ul>
+      </div>
+     </div>
+     <div class="success-block">
+      <div class="success-title"><span>🎉</span> Готовий почати?
+      </div>
+      <p style="font-size: 17px; line-height: 1.8;">Вибери <strong>Модуль 1</strong> у навігації вгорі та розпочни свою подорож у світ вебдизайну! Кожен модуль містить теорію, практичні вправи, інтерактивні підказки та тести для перевірки знань. Рухайся в своєму темпі — головне не поспішати і насо��оджуватися процесом! 💪</p>
+     </div>
+    </section><!-- Module 1: HTML Basics -->
+    <section id="module1" class="section">
+     <h2 class="section-title">Модуль 1: Основи HTML</h2>
+     <div class="hero-section" style="margin-bottom: 30px;">
+      <h3 style="font-size: 28px; margin: 0 0 15px 0;">🏗️ Будуємо фундамент вебсторінок</h3>
+      <p style="font-size: 18px; margin: 0;">HTML (HyperText Markup Language) — це «скелет» кожного сайту. У цьому модулі ти навчишся створювати структуру вебсторінок, додавати текст, зображення та посилання.</p>
+     </div>
+     <h3 class="section-subtitle">📖 Що таке HTML?</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">💡</span> Просте поясн��ння
+      </div>
+      <p><strong>HTML</strong> — це мова розмітки, яка допомагає браузеру зрозуміти, що і як показувати на екрані. Ти пишеш текст з спеціальними позначками (тегами), а браузер перетворює це на красиву сторінку.</p>
+     </div>
+     <div class="conversation-block"><span class="conversation-icon">🤔</span> <strong>Аналогія:</strong> Уяви, що ти пишеш лист другу, але додаєш помітки: «це — заголовок», «це — важливе», «тут вставити фото». HTML працює так само!
+     </div>
+     <h3 class="section-subtitle">🔨 Основні теги HTML</h3>
+     <div class="code-block"><span class="code-label">Базова структура</span> <span class="code-tag">&lt;!DOCTYPE html&gt;</span> <span class="code-tag">&lt;html</span> <span class="code-attr">lang</span>=<span class="code-value">"uk"</span><span class="code-tag">&gt;</span> <span class="code-tag">&lt;head&gt;</span> <span class="code-tag">&lt;meta</span> <span class="code-attr">charset</span>=<span class="code-value">"UTF-8"</span><span class="code-tag">&gt;</span> <span class="code-tag">&lt;title&gt;</span><span class="code-text">Моя перша сторінка</span><span class="code-tag">&lt;/title&gt;</span> <span class="code-tag">&lt;/head&gt;</span> <span class="code-tag">&lt;body&gt;</span> <span class="code-tag">&lt;h1&gt;</span><span class="code-text">Привіт, світ!</span><span class="code-tag">&lt;/h1&gt;</span> <span class="code-tag">&lt;p&gt;</span><span class="code-text">Це моя перша вебсторінка.</span><span class="code-tag">&lt;/p&gt;</span> <span class="code-tag">&lt;/body&gt;</span> <span class="code-tag">&lt;/html&gt;</span>
+     </div>
+     <div class="card-grid">
+      <div class="card">
+       <div class="card-icon">
+        📰
+       </div>
+       <div class="card-title">
+        Заголовки (h1-h6)
+       </div>
+       <p class="card-description">Використовуються для створення ієрархії тексту. h1 — найважливіший, h6 — найменший.</p>
+      </div>
+      <div class="card">
+       <div class="card-icon">
+        📝
+       </div>
+       <div class="card-title">
+        Абзаци (&lt;p&gt;)
+       </div>
+       <p class="card-description">Основний тег для тексту. Кожен абзац автоматично має відступи.</p>
+      </div>
+      <div class="card">
+       <div class="card-icon">
+        📋
+       </div>
+       <div class="card-title">
+        Списки (ul, ol)
+       </div>
+       <p class="card-description">ul — маркований список, ol — нумерований список. Пункти списку — тег li.</p>
+      </div>
+      <div class="card">
+       <div class="card-icon">
+        🔗
+       </div>
+       <div class="card-title">
+        Посилання (&lt;a&gt;)
+       </div>
+       <p class="card-description">Створюють гіперпосилання. Атрибут href вказує адресу.</p>
+      </div>
+      <div class="card">
+       <div class="card-icon">
+        🖼️
+       </div>
+       <div class="card-title">
+        Зображення (&lt;img&gt;)
+       </div>
+       <p class="card-description">Додають картинки. Атрибути: src (шлях) та alt (опис).</p>
+      </div>
+     </div>
+     <h3 class="section-subtitle">✏️ Практичне завдання</h3>
+     <div class="task-block">
+      <div class="task-title"><span>🎯</span> Створи свою візитну картку
+      </div>
+      <p><strong>Завдання:</strong> Створи HTML-сторінку з інформацією про себе.</p>
+      <ul class="task-steps">
+       <li><span class="step-number">1</span>Заголовок h1 зі своїм ім'ям</li>
+       <li><span class="step-number">2</span>Абзац з описом (вік, місто, хобі)</li>
+       <li><span class="step-number">3</span>Маркований список інтересів (мінімум 3)</li>
+       <li><span class="step-number">4</span>Посилання на улюблений сайт</li>
+      </ul>
+     </div>
+     <div class="scaffold-block">
+      <div class="scaffold-title"><span>💡</span> Шаблон для початку
+      </div>
+      <p>Скопіюй цей код у редактор і заміни текст на свій:</p>
+      <div class="code-block" style="margin-top: 15px;"><span class="code-tag">&lt;h1&gt;</span><span class="code-text">Ім'я Прізвище</span><span class="code-tag">&lt;/h1&gt;</span> <span class="code-tag">&lt;p&gt;</span><span class="code-text">Привіт! Мені ... років, я живу у ...</span><span class="code-tag">&lt;/p&gt;</span> <span class="code-tag">&lt;h2&gt;</span><span class="code-text">Мої інтереси:</span><span class="code-tag">&lt;/h2&gt;</span> <span class="code-tag">&lt;ul&gt;</span> <span class="code-tag">&lt;li&gt;</span><span class="code-text">Інтерес 1</span><span class="code-tag">&lt;/li&gt;</span> <span class="code-tag">&lt;li&gt;</span><span class="code-text">Інтерес 2</span><span class="code-tag">&lt;/li&gt;</span> <span class="code-tag">&lt;/ul&gt;</span>
+      </div>
+     </div>
+     <div class="success-block">
+      <div class="success-title"><span>✅</span> Самоперевірка
+      </div>
+      <ul class="checklist">
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я розумію, що таке HTML та навіщо він потрібен</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я знаю базову структуру HTML-документа</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я можу створити заголовки, абзаци та списки</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я вмію додавати посилання та зображення</li>
+      </ul>
+     </div>
+    </section><!-- Module 2: CSS Basics -->
+    <section id="module2" class="section">
+     <h2 class="section-title">Модуль 2: Основи CSS</h2>
+     <div class="hero-section" style="margin-bottom: 30px;">
+      <h3 style="font-size: 28px; margin: 0 0 15px 0;">🎨 Робимо сайт красивим!</h3>
+      <p style="font-size: 18px; margin: 0;">CSS (Cascading Style Sheets) — це «одяг» для твоєї вебсторінки. Якщо HTML — скелет, то CSS — кольори, шрифти, відступи та весь зовнішній вигляд.</p>
+     </div>
+     <h3 class="section-subtitle">🌈 Що таке CSS?</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">💡</span> Навіщо потрібен CSS?
+      </div>
+      <p>CSS дозволяє змінювати вигляд HTML-елементів: їх колір, розмір, положення, шрифт. Без CSS всі сайти виглядали б як прості документи з чорним текстом на білому фоні!</p>
+     </div>
+     <div class="conversation-block"><span class="conversation-icon">🤔</span> <strong>Аналогія:</strong> HTML — це меблі в кімнаті (стіл, стілець, шафа), а CSS — це їх к��лір, розмір, розташування і декор. Разом вони створюють гарний інтер'єр!
+     </div>
+     <h3 class="section-subtitle">📝 Способи підключення CSS</h3>
+     <div class="card-grid">
+      <div class="card">
+       <div class="card-icon">
+        1️⃣
+       </div>
+       <div class="card-title">
+        Inline стилі
+       </div>
+       <p class="card-description">Стилі прямо в HTML-тезі через атрибут style. Використовується рідко.</p>
+       <div class="code-block" style="font-size: 13px; padding: 15px; margin-top: 10px;"><span class="code-tag">&lt;p</span> <span class="code-attr">style</span>=<span class="code-value">"color: blue;"</span><span class="code-tag">&gt;</span><span class="code-text">Текст</span><span class="code-tag">&lt;/p&gt;</span>
+       </div>
+      </div>
+      <div class="card">
+       <div class="card-icon">
+        2️⃣
+       </div>
+       <div class="card-title">
+        Internal стилі
+       </div>
+       <p class="card-description">Стилі в тегу &lt;style&gt; всередині &lt;head&gt;. Зручно для невеликих проєктів.</p>
+       <div class="code-block" style="font-size: 13px; padding: 15px; margin-top: 10px;"><span class="code-tag">&lt;style&gt;</span> <span class="code-text">p { color: blue; }</span> <span class="code-tag">&lt;/style&gt;</span>
+       </div>
+      </div>
+      <div class="card">
+       <div class="card-icon">
+        3️⃣
+       </div>
+       <div class="card-title">
+        External стилі
+       </div>
+       <p class="card-description">Окремий файл style.css, підключений через &lt;link&gt;. Найкращий спосіб!</p>
+       <div class="code-block" style="font-size: 13px; padding: 15px; margin-top: 10px;"><span class="code-tag">&lt;link</span> <span class="code-attr">rel</span>=<span class="code-value">"stylesheet"</span> <span class="code-attr">href</span>=<span class="code-value">"style.css"</span><span class="code-tag">&gt;</span>
+       </div>
+      </div>
+     </div>
+     <h3 class="section-subtitle">🎨 Основні властивості CSS</h3>
+     <div class="code-block"><span class="code-label">Приклад стилів</span> <span class="code-comment">/* Стилі для заголовка */</span> <span class="code-text">h1 { color: </span><span class="code-value">#0891b2</span><span class="code-text">; </span><span class="code-comment">/* Колір тексту */</span> <span class="code-text">font-size: </span><span class="code-value">36px</span><span class="code-text">; </span><span class="code-comment">/* Розмір шрифту */</span> <span class="code-text">font-weight: </span><span class="code-value">bold</span><span class="code-text">; </span><span class="code-comment">/* Жирний шрифт */</span> <span class="code-text">text-align: </span><span class="code-value">center</span><span class="code-text">; </span><span class="code-comment">/* Вирівнювання по центру */</span> <span class="code-text">}</span> <span class="code-comment">/* Стилі для абзацу */</span> <span class="code-text">p { color: </span><span class="code-value">#333</span><span class="code-text">; line-height: </span><span class="code-value">1.6</span><span class="code-text">; </span><span class="code-comment">/* Міжрядковий інтервал */</span> <span class="code-text">margin: </span><span class="code-value">20px 0</span><span class="code-text">; </span><span class="code-comment">/* Зовнішні відступи */</span> <span class="code-text">padding: </span><span class="code-value">10px</span><span class="code-text">; </span><span class="code-comment">/* Внутрішні відступи */</span> <span class="code-text">}</span>
+     </div>
+     <h3 class="section-subtitle">✏️ Практичне завдання</h3>
+     <div class="task-block">
+      <div class="task-title"><span>🎯</span> Стилізуй свою візитку
+      </div>
+      <p><strong>Завдання:</strong> Додай CSS-стилі до сторінки з Модуля 1.</p>
+      <ul class="task-steps">
+       <li><span class="step-number">1</span>Зміни колір заголовка на синій або будь-який інший</li>
+       <li><span class="step-number">2</span>Збільш розмір шрифту заголовка до 36px</li>
+       <li><span class="step-number">3</span>Додай фоновий колір сторінки (background-color)</li>
+       <li><span class="step-number">4</span>Зроби відступи навколо тексту (padding та margin)</li>
+      </ul>
+     </div>
+     <div class="scaffold-block">
+      <div class="scaffold-title"><span>💡</span> Шаблон CSS
+      </div>
+      <p>Додай цей код у тег &lt;style&gt; в &lt;head&gt;:</p>
+      <div class="code-block" style="margin-top: 15px;"><span class="code-text">body { background-color: </span><span class="code-value">#f0f9ff</span><span class="code-text">; font-family: </span><span class="code-value">Arial, sans-serif</span><span class="code-text">; padding: </span><span class="code-value">20px</span><span class="code-text">; } h1 { color: </span><span class="code-value">#0891b2</span><span class="code-text">; font-size: </span><span class="code-value">36px</span><span class="code-text">; } p { color: </span><span class="code-value">#333</span><span class="code-text">; line-height: </span><span class="code-value">1.6</span><span class="code-text">; }</span>
+      </div>
+     </div>
+     <div class="success-block">
+      <div class="success-title"><span>✅</span> Самоперевірка
+      </div>
+      <ul class="checklist">
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я розумію, навіщо потрібен CSS</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я знаю способи підключення CSS до HTML</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я можу змінювати кольори та шрифти</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я розумію відмінність між padding та margin</li>
+      </ul>
+     </div>
+    </section><!-- Module 3: Layouts -->
+    <section id="module3" class="section">
+     <h2 class="section-title">Модуль 3: Макетування сторінок</h2>
+     <div class="hero-section" style="margin-bottom: 30px;">
+      <h3 style="font-size: 28px; margin: 0 0 15px 0;">📐 Створюємо структуру сайту</h3>
+      <p style="font-size: 18px; margin: 0;">Макетування — це розміщення елементів на сторінці. У цьому модулі ти навчишся використовувати Flexbox та Grid для створення професійних макетів.</p>
+     </div>
+     <h3 class="section-subtitle">🧱 Блочна модель CSS</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">📦</span> Що таке блочна модель?
+      </div>
+      <p>Кожен HTML-елемент — це прямокутник (блок), який складається з:</p>
+      <ul>
+       <li><strong>Content</strong> — сам вміст (текст, зображення)</li>
+       <li><strong>Padding</strong> — внутрішній відступ від вмісту до межі</li>
+       <li><strong>Border</strong> — межа навколо padding</li>
+       <li><strong>Margin</strong> — зовнішній відступ від border до інших елементів</li>
+      </ul>
+     </div>
+     <h3 class="section-subtitle">🔄 Flexbox: гнучка розмітка</h3>
+     <div class="conversation-block"><span class="conversation-icon">💡</span> <strong>Flexbox</strong> дозволяє легко вирівнювати елементи по горизонталі або вертикалі, розподіляти простір між ними та робити адаптивні макети.
+     </div>
+     <div class="code-block"><span class="code-label">Приклад Flexbox</span> <span class="code-comment">/* Контейнер */</span> <span class="code-text">.container { display: </span><span class="code-value">flex</span><span class="code-text">; justify-content: </span><span class="code-value">space-between</span><span class="code-text">; </span><span class="code-comment">/* Рівномірний розподіл */</span> <span class="code-text">align-items: </span><span class="code-value">center</span><span class="code-text">; </span><span class="code-comment">/* Вирівнювання по центру */</span> <span class="code-text">gap: </span><span class="code-value">20px</span><span class="code-text">; </span><span class="code-comment">/* Відстань між елементами */</span> <span class="code-text">} </span><span class="code-comment">/* Дочірні елементи */</span> <span class="code-text">.item { flex: </span><span class="code-value">1</span><span class="code-text">; </span><span class="code-comment">/* Рівномірне розтягування */</span> <span class="code-text">}</span>
+     </div>
+     <h3 class="section-subtitle">⬜ Grid: сіткова розмітка</h3>
+     <div class="conversation-block"><span class="conversation-icon">💡</span> <strong>CSS Grid</strong> створює двовимірну сітку (рядки та колонки), ідеально підходить для складних макетів із багатьма секціями.
+     </div>
+     <div class="code-block"><span class="code-label">Приклад Grid</span> <span class="code-comment">/* Контейнер Grid */</span> <span class="code-text">.grid-container { display: </span><span class="code-value">grid</span><span class="code-text">; grid-template-columns: </span><span class="code-value">1fr 1fr 1fr</span><span class="code-text">; </span><span class="code-comment">/* 3 рівні колонки */</span> <span class="code-text">gap: </span><span class="code-value">20px</span><span class="code-text">; } </span><span class="code-comment">/* Елемент на 2 колонки */</span> <span class="code-text">.wide-item { grid-column: </span><span class="code-value">span 2</span><span class="code-text">; }</span>
+     </div>
+     <h3 class="section-subtitle">✏️ Практичне завдання</h3>
+     <div class="task-block">
+      <div class="task-title"><span>🎯</span> Створи макет із шапкою, контентом та футером
+      </div>
+      <ul class="task-steps">
+       <li><span class="step-number">1</span>Створи &lt;header&gt; з навігаційним меню (використай Flexbox)</li>
+       <li><span class="step-number">2</span>Зроби основну секцію &lt;main&gt; з трьома колонками (Grid)</li>
+       <li><span class="step-number">3</span>Додай &lt;footer&gt; з контактною інформацією</li>
+       <li><span class="step-number">4</span>Зроби макет адаптивним (на телефоні — 1 колонка)</li>
+      </ul>
+     </div>
+     <div class="scaffold-block">
+      <div class="scaffold-title"><span>💡</span> Шаблон макета
+      </div>
+      <div class="code-block" style="margin-top: 15px;"><span class="code-tag">&lt;header&gt;</span> <span class="code-tag">&lt;nav&gt;</span> <span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"#"</span><span class="code-tag">&gt;</span><span class="code-text">Головна</span><span class="code-tag">&lt;/a&gt;</span> <span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"#"</span><span class="code-tag">&gt;</span><span class="code-text">Про мене</span><span class="code-tag">&lt;/a&gt;</span> <span class="code-tag">&lt;/nav&gt;</span> <span class="code-tag">&lt;/header&gt;</span> <span class="code-tag">&lt;main&gt;</span> <span class="code-tag">&lt;section&gt;</span><span class="code-text">Секція 1</span><span class="code-tag">&lt;/section&gt;</span> <span class="code-tag">&lt;section&gt;</span><span class="code-text">Секція 2</span><span class="code-tag">&lt;/section&gt;</span> <span class="code-tag">&lt;section&gt;</span><span class="code-text">Секція 3</span><span class="code-tag">&lt;/section&gt;</span> <span class="code-tag">&lt;/main&gt;</span> <span class="code-tag">&lt;footer&gt;</span> <span class="code-tag">&lt;p&gt;</span><span class="code-text">© 2024 Моє ім'я</span><span class="code-tag">&lt;/p&gt;</span> <span class="code-tag">&lt;/footer&gt;</span>
+      </div>
+     </div>
+     <div class="success-block">
+      <div class="success-title"><span>✅</span> Самоперевірка
+      </div>
+      <ul class="checklist">
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я розумію блочну модель CSS</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я можу використовувати Flexbox для розмітки</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я знаю основи CSS Grid</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я створив адаптивний макет сторінки</li>
+      </ul>
+     </div>
+    </section><!-- Module 4: Design and UX -->
+    <section id="module4" class="section">
+     <h2 class="section-title">Модуль 4: Дизайн та взаємодія з користувачем</h2>
+     <div class="hero-section" style="margin-bottom: 30px;">
+      <h3 style="font-size: 28px; margin: 0 0 15px 0;">🎨 Робимо сайт зручним та привабливим</h3>
+      <p style="font-size: 18px; margin: 0;">Дизайн — це не лише краса, а й зручність. У цьому модулі ти дізнаєшся, як обирати кольори, шрифти та створювати ін��уїтивну навігацію.</p>
+     </div>
+     <h3 class="section-subtitle">🌈 Кольорова гармонія</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">🎨</span> Основи роботи з кольорами
+      </div>
+      <p>Правильний вибір кольорів робить сайт приємним ��ля очей та допомагає акцентувати важливі елементи.</p>
+      <ul>
+       <li><strong>Контрастність:</strong> текст має бути добре читабельним (темний текст на світлому фоні або навпаки)</li>
+       <li><strong>Колірна палітра:</strong> використовуй 2-3 основні кольори + відтінки</li>
+       <li><strong>Психологія кольору:</strong> синій — довіра, зелений — спокій, червоний — енергія</li>
+      </ul>
+     </div>
+     <div class="card-grid">
+      <div class="card">
+       <div class="card-icon" style="color: #0891b2;">
+        🔵
+       </div>
+       <div class="card-title">
+        Синій
+       </div>
+       <p class="card-description">Довіра, професіоналізм, стабільність. Ідеальний для корпоративних сайтів.</p>
+      </div>
+      <div class="card">
+       <div class="card-icon" style="color: #10b981;">
+        🟢
+       </div>
+       <div class="card-title">
+        Зелений
+       </div>
+       <p class="card-description">Природа, спокій, екологія. Підходить для еко-проєктів та здоров'я.</p>
+      </div>
+      <div class="card">
+       <div class="card-icon" style="color: #f59e0b;">
+        🟠
+       </div>
+       <div class="card-title">
+        Помаранчевий
+       </div>
+       <p class="card-description">Енергія, творчість, дружелюбність. Привертає увагу до кнопок.</p>
+      </div>
+     </div>
+     <h3 class="section-subtitle">📝 Типографіка та читабельність</h3>
+     <div class="conversation-block"><span class="conversation-icon">💡</span> <strong>Типограф��ка</strong> — це мистецтво роботи зі шрифтами. Правильний шрифт робить текст ле��ким для читання та приємним для сприйняття.
+     </div>
+     <div class="code-block"><span class="code-label">Рекомендації для шрифтів</span> <span class="code-text">body { font-family: </span><span class="code-value">'Arial', sans-serif</span><span class="code-text">; font-size: </span><span class="code-value">16px</span><span class="code-text">; </span><span class="code-comment">/* Базовий розмір */</span> <span class="code-text">line-height: </span><span class="code-value">1.6</span><span class="code-text">; </span><span class="code-comment">/* Міжрядковий інтервал */</span> <span class="code-text">} h1 { font-size: </span><span class="code-value">36px</span><span class="code-text">; </span><span class="code-comment">/* У 2-2.5 рази більше базового */</span> <span class="code-text">line-height: </span><span class="code-value">1.2</span><span class="code-text">; }</span>
+     </div>
+     <h3 class="section-subtitle">🧭 Навігація та зручність (UX)</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">🎯</span> Принципи хорошої навігації
+      </div>
+      <ul>
+       <li><strong>Простота:</strong> користувач має зрозуміти, куди клікнути, за 3 секунди</li>
+       <li><strong>Послідовність:</strong> навігація на одному місці на всіх сторінках</li>
+       <li><strong>Зворотний зв'язок:</strong> кнопки змінюють колір при наведенні (hover)</li>
+       <li><strong>Доступність:</strong> великі кнопки, зрозумілі назви пунктів меню</li>
+      </ul>
+     </div>
+     <h3 class="section-subtitle">✨ Прості анімації</h3>
+     <div class="code-block"><span class="code-label">Hover-ефект для кнопки</span> <span class="code-text">.button { background-color: </span><span class="code-value">#0891b2</span><span class="code-text">; color: </span><span class="code-value">white</span><span class="code-text">; padding: </span><span class="code-value">12px 24px</span><span class="code-text">; border-radius: </span><span class="code-value">8px</span><span class="code-text">; transition: </span><span class="code-value">all 0.3s ease</span><span class="code-text">; </span><span class="code-comment">/* Плавна анімація */</span> <span class="code-text">} .button:hover { background-color: </span><span class="code-value">#06b6d4</span><span class="code-text">; transform: </span><span class="code-value">translateY(-2px)</span><span class="code-text">; </span><span class="code-comment">/* Підняття вгору */</span> <span class="code-text">}</span>
+      <h3 class="section-subtitle">✏️ Практичне завдання</h3>
+      <div class="task-block">
+       <div class="task-title"><span>🎯</span> Редизайн сторінки
+       </div>
+       <ul class="task-steps">
+        <li><span class="step-number">1</span>Обери колірну схему (основний + акцен��ний колір)</li>
+        <li><span class="step-number">2</span>Підбери шрифти (заголовки та текст)</li>
+        <li><span class="step-number">3</span>Створи кнопки з hover-ефектами</li>
+        <li><span class="step-number">4</span>Перевір контрастність тексту та фону</li>
+       </ul>
+      </div>
+      <div class="success-block">
+       <div class="success-title"><span>✅</span> Самоперевірка
+       </div>
+       <ul class="checklist">
+        <li onclick="toggleCheck(this)">
+         <div class="checkbox"></div> Я розумію основи кольорової гармонії</li>
+        <li onclick="toggleCheck(this)">
+         <div class="checkbox"></div> Я знаю, як обирати шрифти для чита��ельності</li>
+        <li onclick="toggleCheck(this)">
+         <div class="checkbox"></div> Я можу створити зручну навігацію</li>
+        <li onclick="toggleCheck(this)">
+         <div class="checkbox"></div> Я додав анімації для кращої взаємод��ї</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- Module 5: Publishing -->
+    <section id="module5" class="section">
+     <h2 class="section-title">Модуль 5: Публікація вебсайту</h2>
+     <div class="hero-section" style="margin-bottom: 30px;">
+      <h3 style="font-size: 28px; margin: 0 0 15px 0;">🚀 Покажи свій проєкт світу!</h3>
+      <p style="font-size: 18px; margin: 0;">Настав час опублікувати твій сайт в інтернеті! Використаємо GitHub Pages — безкоштовний хостинг для статичних вебсайтів.</p>
+     </div>
+     <h3 class="section-subtitle">📦 Що таке GitHub Pages?</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">💡</span> Хостинг для твого сайту
+      </div>
+      <p><strong>GitHub Pages</strong> — це безкоштовний сервіс від GitHub, який дозволяє розмістити твій вебсайт в інтернеті. Після публікації твій сайт буде доступний за адресою типу: <strong>username.github.io/project-name</strong></p>
+     </div>
+     <h3 class="section-subtitle">📋 Покрокова інструкція</h3>
+     <div class="task-block">
+      <div class="task-title"><span>🛠️</span> Кроки для публікації
+      </div>
+      <ul class="task-steps">
+       <li><span class="step-number">1</span>Створи обліковий запис на GitHub.com (якщо його немає)</li>
+       <li><span class="step-number">2</span>Натисни "New repository" (новий репозиторій)</li>
+       <li><span class="step-number">3</span>Назви репозиторій (наприклад, "my-first-website")</li>
+       <li><span class="step-number">4</span>Зроби репозиторій публічним (Public)</li>
+       <li><span class="step-number">5</span>Завантаж свої HTML/CSS файли через "Upload files"</li>
+       <li><span class="step-number">6</span>Перейди в Settings → Pages</li>
+       <li><span class="step-number">7</span>У розділі "Source" обери "main branch"</li>
+       <li><span class="step-number">8</span>Збережи налаштування та скопіюй посилання на сайт</li>
+       <li><span class="step-number">9</span>Зачекай 1-2 хвилини — твій сайт вже в мережі! 🎉</li>
+      </ul>
+     </div>
+     <div class="scaffold-block">
+      <div class="scaffold-title"><span>⚠️</span> Важливі моменти
+      </div>
+      <ul>
+       <li>Головний файл має називатися <strong>index.html</strong></li>
+       <li>Файли CSS та зображення мають бути в тій самій папці або підпапках</li>
+       <li>Посил��ння на файли мають бути відносними, не абсолютними</li>
+       <li>Зміни можуть застосуватися не одразу (до 5 хвилин)</li>
+      </ul>
+     </div>
+     <h3 class="section-subtitle">🎯 Фінальний проєкт</h3>
+     <div class="task-block">
+      <div class="task-title"><span>🏆</span> Створи та опублікуй свій мінісайт
+      </div>
+      <p><strong>Завдання:</strong> Створи особистий вебсайт з декількох сторінок та опублікуй його.</p>
+      <ul class="task-steps">
+       <li><span class="step-number">1</span>Головна сторінка (index.html) з привітанням та фото</li>
+       <li><span class="step-number">2</span>Сторінка "Про мене" з біографією</li>
+       <li><span class="step-number">3</span>Сторінка "Мої проєкти" зі списком робіт</li>
+       <li><span class="step-number">4</span>Сторінка "Контакти" з посиланнями на соцмережі</li>
+       <li><span class="step-number">5</span>Єдиний стиль для всіх сторінок (CSS)</li>
+       <li><span class="step-number">6</span>Навігаційне меню на кожній сторінці</li>
+       <li><span class="step-number">7</span>Адаптивний дизайн (працює на телефоні)</li>
+       <li><span class="step-number">8</span>Опубліковано на GitHub Pages</li>
+      </ul>
+     </div>
+     <div class="conversation-block"><span class="conversation-icon">💡</span> <strong>Порада:</strong> Після публікації поділися посиланням з друзями та родиною! Це твій перший справжній вебсайт, і ти можеш пишатися ним! 🎉
+     </div>
+     <div class="success-block">
+      <div class="success-title"><span>🏆</span> Вітаємо з завершенням курсу!
+      </div>
+      <p style="font-size: 17px; line-height: 1.8;">Ти пройшов шлях від нуля до публікації власного вебсайту! Це неймовірне досягнення. Тепер ти знаєш основи HTML, CSS, макетування, дизайну та публікації. Продовжуй вчитися, експериментуй та створюй нові проєкти! 💪</p>
+      <ul class="checklist">
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я створив обліковий запис на GitHub</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я завантажив свої файли в репозиторій</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Я налаштував GitHub Pages</li>
+       <li onclick="toggleCheck(this)">
+        <div class="checkbox"></div> Мій сайт доступний в інтернеті! 🎉</li>
+      </ul>
+     </div>
+    </section><!-- Code Editor Section -->
+    <section id="editor" class="section">
+     <h2 class="section-title">💻 Редактор коду</h2>
+     <div class="conversation-block"><span class="conversation-icon">🚀</span> Тут ти можеш експериментувати з HTML та CSS! Пиши код, натис��ай кнопку та одразу бачи результат. Це твій особистий ігровий майданчик для навчання! 🎨
+     </div>
+     <div class="try-block">
+      <div class="try-title"><span>🎨</span> Твій HTML-редактор
+      </div><label for="codeArea" style="font-weight: 600; color: #6d28d9; font-size: 16px; display: block; margin-bottom: 10px;">📝 Пиши свій код тут:</label> <textarea id="codeArea" class="code-editor" spellcheck="false">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Моя сторінка&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    .button {
+      background: white;
+      color: #667eea;
+      padding: 15px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+    .button:hover {
+      transform: scale(1.1);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Привіт! 👋&lt;/h1&gt;
+  &lt;p&gt;Це мій перший код! Змінюй текст та стилі!&lt;/p&gt;
+  &lt;a href="#" class="button"&gt;Натисни мене&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+          </textarea> <button onclick="runEditorCode()" class="run-button">▶️ Показати результат</button>
+      <div style="margin-top: 20px;"><label style="font-weight: 600; color: #6d28d9; font-size: 16px; display: block; margin-bottom: 10px;">👁️ Результат:</label> <iframe id="codePreview" style="width: 100%; height: 400px; border: 2px solid #a78bfa; background: white; border-radius: 12px;"></iframe>
+      </div>
+     </div>
+     <h3 class="section-subtitle">💡 Ідеї для експериментів</h3>
+     <div class="card-grid">
+      <div class="card">
+       <div class="card-icon">
+        🎨
+       </div>
+       <div class="card-title">
+        Зміни кольори
+       </div>
+       <p class="card-description">Спробуй різні кольорові схеми: синьо-зелену, черво��о-помаранчеву, фіолетово-рожеву</p>
+      </div>
+      <div class="card">
+       <div class="card-icon">
+        ✨
+       </div>
+       <div class="card-title">
+        Додай анімації
+       </div>
+       <p class="card-description">Використай transition та :hover для створення ефектів при наведенні</p>
+      </div>
+      <div class="card">
+       <div class="card-icon">
+        📐
+       </div>
+       <div class="card-title">
+        Експериментуй з макетами
+       </div>
+       <p class="card-description">Спробуй Flexbox та Grid для різних розміщень елементів</p>
+      </div>
+     </div>
+     <h3 class="section-subtitle">📚 Словник тегів HTML та властивостей CSS</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">📖</span> Швидкий довідник
+      </div>
+      <p>Тут зібрані найважливіші теги HTML та властивості CSS, які ти використовуєш найчастіше. Повертайся до цього словника, коли забуваєш синтаксис!</p>
+     </div>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin: 30px 0;"><!-- HTML Tags -->
+      <div style="background: white; padding: 25px; border-radius: 16px; border: 3px solid #e0f2fe;">
+       <h4 style="color: #0891b2; font-size: 20px; margin: 0 0 20px 0; display: flex; align-items: center; gap: 10px;"><span style="font-size: 24px;">🏗️</span> Основні теги HTML</h4>
+       <div style="font-size: 14px; line-height: 2;">
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;html&gt;</code> — корінь документа</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;head&gt;</code> — метадані сторінки</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;body&gt;</code> — видимий вміст</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;h1&gt;...&lt;h6&gt;</code> — заголовки</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;p&gt;</code> — абзац тексту</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;a href=""&gt;</code> — посилання</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;img src=""&gt;</code> — зображення</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;div&gt;</code> — блоковий контейнер</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;span&gt;</code> — рядковий контейнер</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</code> — списки</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;header&gt;</code> — шапка сайту</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;nav&gt;</code> — навігація</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;main&gt;</code> — основний вміст</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;footer&gt;</code> — підвал сайту</p>
+        <p><code style="background: #f0f9ff; padding: 2px 8px; border-radius: 4px; color: #0891b2;">&lt;section&gt;</code> — розділ контенту</p>
+       </div>
+      </div><!-- CSS Properties: Colors & Text -->
+      <div style="background: white; padding: 25px; border-radius: 16px; border: 3px solid #ede9fe;">
+       <h4 style="color: #7c3aed; font-size: 20px; margin: 0 0 20px 0; display: flex; align-items: center; gap: 10px;"><span style="font-size: 24px;">🎨</span> CSS: Кольори та текст</h4>
+       <div style="font-size: 14px; line-height: 2;">
+        <p><code style="background: #faf5ff; padding: 2px 8px; border-radius: 4px; color: #7c3aed;">color</code> — колір тексту</p>
+        <p><code style="background: #faf5ff; padding: 2px 8px; border-radius: 4px; color: #7c3aed;">background-color</code> — колір фону</p>
+        <p><code style="background: #faf5ff; padding: 2px 8px; border-radius: 4px; color: #7c3aed;">font-size</code> — розмір шрифту</p>
+        <p><code style="background: #faf5ff; padding: 2px 8px; border-radius: 4px; color: #7c3aed;">font-family</code> — тип шрифту</p>
+        <p><code style="background: #faf5ff; padding: 2px 8px; border-radius: 4px; color: #7c3aed;">font-weight</code> — товщина шрифту</p>
+        <p><code style="background: #faf5ff; padding: 2px 8px; border-radius: 4px; color: #7c3aed;">text-align</code> — вирівнювання тексту</p>
+        <p><code style="background: #faf5ff; padding: 2px 8px; border-radius: 4px; color: #7c3aed;">line-height</code> — міжрядковий інтервал</p>
+        <p><code style="background: #faf5ff; padding: 2px 8px; border-radius: 4px; color: #7c3aed;">text-decoration</code> — оформлення тексту</p>
+       </div>
+      </div><!-- CSS Properties: Layout -->
+      <div style="background: white; padding: 25px; border-radius: 16px; border: 3px solid #fef3c7;">
+       <h4 style="color: #f59e0b; font-size: 20px; margin: 0 0 20px 0; display: flex; align-items: center; gap: 10px;"><span style="font-size: 24px;">📐</span> CSS: Розмітка</h4>
+       <div style="font-size: 14px; line-height: 2;">
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">display</code> — тип відображення</p>
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">width, height</code> — розміри</p>
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">margin</code> — зовнішній відступ</p>
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">padding</code> — внутрішній відступ</p>
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">border</code> — межа елемента</p>
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">border-radius</code> — закруглення кутів</p>
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">flex, grid</code> — гнучка розмітка</p>
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">justify-content</code> — вирівнювання по осі</p>
+        <p><code style="background: #fffbeb; padding: 2px 8px; border-radius: 4px; color: #f59e0b;">align-items</code> — вирівнювання елементів</p>
+       </div>
+      </div><!-- CSS Properties: Effects -->
+      <div style="background: white; padding: 25px; border-radius: 16px; border: 3px solid #d1fae5;">
+       <h4 style="color: #10b981; font-size: 20px; margin: 0 0 20px 0; display: flex; align-items: center; gap: 10px;"><span style="font-size: 24px;">✨</span> CSS: Ефекти</h4>
+       <div style="font-size: 14px; line-height: 2;">
+        <p><code style="background: #f0fdf4; padding: 2px 8px; border-radius: 4px; color: #10b981;">box-shadow</code> — тінь елемента</p>
+        <p><code style="background: #f0fdf4; padding: 2px 8px; border-radius: 4px; color: #10b981;">transition</code> — плавна анімація</p>
+        <p><code style="background: #f0fdf4; padding: 2px 8px; border-radius: 4px; color: #10b981;">transform</code> — трансформація елемента</p>
+        <p><code style="background: #f0fdf4; padding: 2px 8px; border-radius: 4px; color: #10b981;">opacity</code> — прозорість</p>
+        <p><code style="background: #f0fdf4; padding: 2px 8px; border-radius: 4px; color: #10b981;">:hover</code> — стилі при наведенні</p>
+        <p><code style="background: #f0fdf4; padding: 2px 8px; border-radius: 4px; color: #10b981;">cursor</code> — вигляд курсора</p>
+       </div>
+      </div>
+     </div>
+     <h3 class="section-subtitle">💬 Є питання? Запитай AI-помічника!</h3>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">🤖</span> Інтерактивний помічник
+      </div>
+      <p>Якщо у тебе виникли питання щодо HTML, CSS або вебдизайну — запитай нашого AI-помічника! Він допоможе розібратися з будь-якою темою та дасть корисні поради.</p>
+     </div>
+     <div style="background: white; padding: 30px; border-radius: 20px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 3px solid #e0f2fe;">
+      <div id="deployment-03c6e94b-1eba-4ed0-9277-db38ba552bd3"></div>
+     </div>
+    </section><!-- Test Section -->
+    <section id="test" class="section">
+     <h2 class="section-title">📝 Підсумковий тест</h2>
+     <div class="conversation-block"><span class="conversation-icon">���</span> Перевір свої знання! Цей тест охоплює всі п'ять модулів курсу. Не хвилюйся, це допоможе зрозуміти, що ти вже знаєш добре, а що варто повторити! 😊
+     </div>
+     <div class="info-block">
+      <div class="info-block-title"><span class="info-block-icon">📋</span> Структура тесту
+      </div>
+      <ul>
+       <li>10 питань з усіх модулів</li>
+       <li>Один правильний варіант відповіді</li>
+       <li>Відразу бачиш свій результат</li>
+       <li>Можна перепройти скільки завгодно разів</li>
+      </ul>
+     </div>
+     <div class="success-block">
+      <div class="success-title"><span>🏆</span> Система оцінювання
+      </div>
+      <p><strong>9-10 правильних:</strong> Відмінно! Ти чудово засвоїв матеріал! 🌟</p>
+      <p><strong>7-8 правильних:</strong> Добре! Невеликі прогалини, але загалом чудово! 👍</p>
+      <p><strong>5-6 правильних:</strong> Задовільно. Варто повторити деякі теми. 📚</p>
+      <p><strong>Менше 5:</strong> Поверніся до модул��в та попрактикуйся ще! 💪</p>
+     </div>
+     <div id="testContainer"></div>
+     <div id="testResult" style="display: none; margin-top: 30px;"></div><button onclick="startTest()" class="run-button" style="margin-top: 30px;">🚀 Розпочати тест</button>
+    </section>
+   </div>
+  </div>
+  <script>
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => {
+        section.classList.remove('active');
+      });
+
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(button => {
+        button.classList.remove('active');
+      });
+
+      const activeSection = document.getElementById(sectionId);
+      if (activeSection) {
+        activeSection.classList.add('active');
+      }
+
+      event.target.classList.add('active');
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleCheck(element) {
+      const checkbox = element.querySelector('.checkbox');
+      if (checkbox.classList.contains('checked')) {
+        checkbox.classList.remove('checked');
+        checkbox.textContent = '';
+      } else {
+        checkbox.classList.add('checked');
+        checkbox.textContent = '✓';
+      }
+    }
+
+    function runEditorCode() {
+      const code = document.getElementById('codeArea').value;
+      const iframe = document.getElementById('codePreview');
+      iframe.srcdoc = code;
+    }
+
+    // Test questions data
+    const testQuestions = [
+      {
+        question: "Що означає абревіатура HTML?",
+        answers: [
+          "HyperText Markup Language",
+          "Home Tool Markup Language",
+          "Hyperlinks and Text Markup Language",
+          "High Tech Modern Language"
+        ],
+        correct: 0
+      },
+      {
+        question: "Який тег використовується для створення найбільшого заголовка?",
+        answers: ["<h6>", "<head>", "<h1>", "<header>"],
+        correct: 2
+      },
+      {
+        question: "Яка CSS-властивість змінює колір тексту?",
+        answers: ["text-color", "font-color", "color", "text-style"],
+        correct: 2
+      },
+      {
+        question: "Який тег використовується для створення гіперпосилання?",
+        answers: ["<link>", "<a>", "<href>", "<url>"],
+        correct: 1
+      },
+      {
+        question: "Що означає абревіатура CSS?",
+        answers: [
+          "Cascading Style Sheets",
+          "Creative Style System",
+          "Computer Style Sheets",
+          "Colorful Style Sheets"
+        ],
+        correct: 0
+      },
+      {
+        question: "Яка властивість CSS використовується для зміни розміру шрифту?",
+        answers: ["text-size", "font-style", "font-size", "text-font"],
+        correct: 2
+      },
+      {
+        question: "Який тег використовується для вставки зображення?",
+        answers: ["<image>", "<img>", "<pic>", "<photo>"],
+        correct: 1
+      },
+      {
+        question: "Що таке padding у CSS?",
+        answers: [
+          "Зовнішній відступ елемента",
+          "Внутрішній відступ елемента",
+          "Межа елемента",
+          "Ширина елемента"
+        ],
+        correct: 1
+      },
+      {
+        question: "Який атрибут використовується для унікальної ідентифікації елемента?",
+        answers: ["class", "name", "id", "unique"],
+        correct: 2
+      },
+      {
+        question: "Що таке GitHub Pages?",
+        answers: [
+          "Соціальна мережа для програмістів",
+          "Безкоштовний хостинг для вебсайтів",
+          "Редактор коду",
+          "База даних"
+        ],
+        correct: 1
+      }
+    ];
+
+    let currentAnswers = [];
+
+    function startTest() {
+      const container = document.getElementById('testContainer');
+      const resultDiv = document.getElementById('testResult');
+      resultDiv.style.display = 'none';
+      currentAnswers = new Array(testQuestions.length).fill(null);
+
+      let html = '';
+      testQuestions.forEach((q, index) => {
+        html += `
+          <div class="task-block" style="margin-bottom: 30px;">
+            <div class="task-title">
+              <span>❓</span>
+              Питання ${index + 1}: ${q.question}
+            </div>
+            <div style="margin-top: 20px;">
+              ${q.answers.map((answer, aIndex) => `
+                <label style="display: block; padding: 15px; margin: 10px 0; background: white; border-radius: 10px; border: 2px solid #e0f2fe; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.borderColor='#06b6d4'; this.style.background='#f0f9ff';" onmouseout="if(!this.querySelector('input').checked) { this.style.borderColor='#e0f2fe'; this.style.background='white'; }">
+                  <input type="radio" name="question${index}" value="${aIndex}" onchange="selectAnswer(${index}, ${aIndex}); this.parentElement.parentElement.querySelectorAll('label').forEach(l => { l.style.borderColor='#e0f2fe'; l.style.background='white'; }); this.parentElement.style.borderColor='#0891b2'; this.parentElement.style.background='#f0f9ff';" style="margin-right: 10px;">
+                  <span style="font-size: 16px;">${answer}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      html += '<button onclick="checkTest()" class="run-button" style="margin-top: 20px;">✅ Перевірити результати</button>';
+      container.innerHTML = html;
+
+      document.querySelector('button[onclick="startTest()"]').style.display = 'none';
+    }
+
+    function selectAnswer(questionIndex, answerIndex) {
+      currentAnswers[questionIndex] = answerIndex;
+    }
+
+    function checkTest() {
+      let correctCount = 0;
+      testQuestions.forEach((q, index) => {
+        if (currentAnswers[index] === q.correct) {
+          correctCount++;
+        }
+      });
+
+      const resultDiv = document.getElementById('testResult');
+      const percentage = Math.round((correctCount / testQuestions.length) * 100);
+      
+      let grade = '';
+      let emoji = '';
+      let message = '';
+      
+      if (correctCount >= 9) {
+        grade = 'Відмінно!';
+        emoji = '🌟';
+        message = 'Ти чудово засвоїв матеріал! Продовжуй у тому ж дусі!';
+      } else if (correctCount >= 7) {
+        grade = 'Добре!';
+        emoji = '👍';
+        message = 'Гарний результат! Є невеликі прогалини, але загалом чудово!';
+      } else if (correctCount >= 5) {
+        grade = 'Задовільно';
+        emoji = '📚';
+        message = 'Непоганий результат, але варто повторити деякі теми.';
+      } else {
+        grade = 'Потрібно попрактикуватись';
+        emoji = '💪';
+        message = 'Поверніся до модулів та попрактикуйся ще! Ти зможеш!';
+      }
+
+      resultDiv.innerHTML = `
+        <div class="success-block">
+          <div class="success-title">
+            <span>${emoji}</span>
+            ${grade}
+          </div>
+          <p style="font-size: 24px; font-weight: bold; margin: 20px 0;">
+            Твій результат: ${correctCount} з ${testQuestions.length} (${percentage}%)
+          </p>
+          <p style="font-size: 18px; line-height: 1.6;">
+            ${message}
+          </p>
+          <button onclick="startTest(); window.scrollTo({top: document.getElementById('testContainer').offsetTop - 100, behavior: 'smooth'});" class="run-button" style="margin-top: 20px; width: auto; display: inline-block;">
+            🔄 Пройти тест знову
+          </button>
+        </div>
+      `;
+      
+      resultDiv.style.display = 'block';
+      window.scrollTo({ top: resultDiv.offsetTop - 100, behavior: 'smooth' });
+    }
+  </script>
+  <script src="https://studio.pickaxe.co/api/embed/bundle.js" defer></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a438902e29877af',t:'MTc2NDA5ODc2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
